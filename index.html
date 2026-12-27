@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAYA MAU BELAJAR</title>
+<meta name="claude:search" content="Platform belajar Islam berbahasa Indonesia: dasar Islam, para nabi, sirah, sejarah Islam, dan hafalan Al-Qur’an satu hari satu ayat.">
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Figtree:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f7f6;--card:#fff;--ink:#10302f;--soft:#4d6b69;--acc:#0b6e69;--on:#fff;--line:#cfe0dd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1f20;--card:#152c2d;--ink:#e6f2ef;--soft:#9dbcb7;--acc:#6fd0c4;--on:#06201e;--line:#294647}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1f20;--card:#152c2d;--ink:#e6f2ef;--soft:#9dbcb7;--acc:#6fd0c4;--on:#06201e;--line:#294647}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,sans-serif}
+main{max-width:640px;margin:auto;padding:20px 16px}h1{font-size:2rem;line-height:1.1;margin:0}h2{font-size:1.25rem}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer}
+button[aria-current=true],.go{background:var(--acc);color:var(--on);border-color:var(--acc)}
+button:disabled{opacity:.6}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{font-weight:700;cursor:pointer}
+.ar{font:2rem/2.2 Amiri,serif;direction:rtl;text-align:right}
+small{color:var(--soft)}
+header{background:#0b4f4c;color:#fff;border-radius:0 0 24px 24px;padding:24px 16px}header div{max-width:608px;margin:auto}header small{color:#cde9e4}
+main{padding-bottom:96px}
+nav{position:fixed;bottom:0;left:0;right:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--card);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.jalan{display:grid;grid-template-columns:repeat(11,1fr);gap:6px;margin:12px 0}.jalan i{aspect-ratio:1;border-radius:4px;background:var(--line);transform:rotate(45deg) scale(.7)}.jalan i.on{background:#d99a20}
+.pil{display:block;width:100%;text-align:left;margin:8px 0}
+button:focus-visible,summary:focus-visible{outline:3px solid #d99a20}
+</style>
+</head>
+<body>
+<header><div><h1>SAYA MAU BELAJAR</h1><small>Belajar Islam, selangkah setiap hari</small></div></header>
+<main>
+<nav id="nav" aria-label="Menu utama"></nav>
+<section id="isi" aria-live="polite"></section>
+<p><small>Versi awal berisi ringkasan. Cocokkan teks Arab dengan mushaf Kemenag, periksa nomor hadis, dan minta ustaz meninjau sebelum disebarkan. Arti ayat adalah terjemahan bebas, bukan terjemahan resmi.</small></p>
+</main>
+<script>
+const M={
+"Mengenal Islam":[
+["Apa itu Islam?","Islam berarti berserah diri dan tunduk kepada Allah. Nabi Muhammad ﷺ menjelaskannya dalam hadis Jibril (HR. Muslim no. 8)."],
+["Rukun Islam","Syahadat, salat, zakat, haji, dan puasa Ramadan (HR. Bukhari no. 8). Haji wajib bagi yang mampu."],
+["Rukun iman","Beriman kepada Allah, malaikat, kitab, rasul, hari akhir, serta takdir baik dan buruk (HR. Muslim no. 8)."],
+["Ihsan","Beribadah seakan-akan melihat Allah; jika tidak melihat-Nya, yakin bahwa Allah melihat kita (HR. Muslim no. 8)."],
+["Niat","Setiap amal bergantung pada niatnya (HR. Bukhari no. 1)."]],
+"Para Nabi":[
+["Adam, Idris, Nuh","Adam manusia dan nabi pertama. Idris dikenal jujur dan sabar. Nuh berdakwah 950 tahun (QS. 29:14)."],
+["Hud, Saleh","Hud diutus kepada kaum ‘Ad, Saleh kepada kaum Tsamud."],
+["Ibrahim, Luth, Ismail, Ishaq","Ibrahim menegakkan tauhid dan membangun Ka’bah bersama Ismail. Luth menyeru kaumnya meninggalkan kemungkaran."],
+["Yaqub, Yusuf, Ayyub, Syu’aib","Kisah Yusuf ada dalam QS. 12. Ayyub teladan kesabaran. Syu’aib diutus ke Madyan."],
+["Musa, Harun, Dzulkifli","Musa dan Harun menghadapi Firaun. Dzulkifli disebut termasuk orang yang sabar (QS. 21:85)."],
+["Daud, Sulaiman","Daud menerima Zabur. Sulaiman dianugerahi kerajaan yang besar."],
+["Ilyas, Ilyasa, Yunus","Ilyas dan Ilyasa berdakwah kepada Bani Israil. Yunus diselamatkan dari perut ikan."],
+["Zakaria, Yahya, Isa","Zakaria dikaruniai Yahya di usia tua. Isa lahir dari Maryam dan menerima Injil."],
+["Muhammad ﷺ","Nabi dan rasul terakhir (QS. 33:40)."]],
+"Sirah":[
+["Sekitar 570 M: kelahiran","Lahir di Makkah pada Tahun Gajah."],
+["610 M: wahyu pertama","Turun di Gua Hira: awal Surah Al-‘Alaq (HR. Bukhari no. 3)."],
+["622 M: hijrah","Pindah ke Madinah. Peristiwa ini menjadi awal kalender Hijriah."],
+["630 M: Fathu Makkah","Makkah dibuka dan berhala di sekitar Ka’bah disingkirkan."],
+["632 M: wafat","Wafat di Madinah setelah Haji Wada’."]],
+"Perjalanan Islam":[
+["632–661: Khulafaur Rasyidin","Abu Bakar, Umar, Utsman, dan Ali."],
+["661–750: Umayyah","Berpusat di Damaskus; wilayah meluas hingga Andalusia."],
+["750–1258: Abbasiyah","Berpusat di Baghdad; ilmu pengetahuan berkembang pesat."],
+["Sekitar 1299–1922: Utsmaniyah","Menaklukkan Konstantinopel pada 1453."],
+["Sejak abad ke-13: Nusantara","Samudera Pasai tumbuh, disusul Demak, Aceh, dan lainnya. Waktu awal masuknya Islam masih diperdebatkan sejarawan."]]};
+const A=[];
+[["Al-Fatihah",["بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ|Dengan nama Allah Yang Maha Pengasih, Maha Penyayang.","الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ|Segala puji bagi Allah, Tuhan seluruh alam.","الرَّحْمَٰنِ الرَّحِيمِ|Yang Maha Pengasih, Maha Penyayang.","مَالِكِ يَوْمِ الدِّينِ|Pemilik hari pembalasan.","إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ|Hanya kepada-Mu kami menyembah dan meminta pertolongan.","اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ|Tunjukilah kami jalan yang lurus.","صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ|Jalan orang yang Engkau beri nikmat, bukan yang dimurkai dan bukan yang sesat."]],
+["Al-Ikhlas",["قُلْ هُوَ اللَّهُ أَحَدٌ|Katakanlah: Dialah Allah Yang Maha Esa.","اللَّهُ الصَّمَدُ|Allah tempat bergantung.","لَمْ يَلِدْ وَلَمْ يُولَدْ|Dia tidak beranak dan tidak diperanakkan.","وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ|Tidak ada satu pun yang setara dengan-Nya."]],
+["Al-Falaq",["قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ|Katakanlah: aku berlindung kepada Tuhan waktu subuh,","مِنْ شَرِّ مَا خَلَقَ|dari kejahatan makhluk-Nya,","وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ|dari kejahatan malam bila telah gelap,","وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ|dari kejahatan peniup pada buhul,","وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ|dan dari kejahatan pendengki bila ia dengki."]],
+["An-Nas",["قُلْ أَعُوذُ بِرَبِّ النَّاسِ|Katakanlah: aku berlindung kepada Tuhan manusia,","مَلِكِ النَّاسِ|Raja manusia,","إِلَٰهِ النَّاسِ|sembahan manusia,","مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ|dari kejahatan pembisik yang bersembunyi,","الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ|yang berbisik ke dalam dada manusia,","مِنَ الْجِنَّةِ وَالنَّاسِ|dari golongan jin dan manusia."]]].forEach(([s,v])=>v.forEach((x,i)=>A.push([s+" ayat "+(i+1),...x.split("|")])));
+let S={n:0,t:""};
+try{S=JSON.parse(localStorage.getItem("smb"))||S}catch(e){}
+const hari=()=>new Date().toLocaleDateString("sv");
+const ayat=a=>`<p class="ar" lang="ar">${a[1]}</p><p>${a[2]}</p>`;
+let tab="Beranda",q=0,skor=0,pilih=null;
+const K=[["Berapa jumlah rukun Islam?",["Lima","Enam","Tujuh"],0],["Di mana wahyu pertama turun?",["Gua Tsur","Gua Hira","Bukit Uhud"],1],["Hijrah Nabi ﷺ menuju ke kota…",["Thaif","Yerusalem","Madinah"],2],["Nabi yang membangun Ka’bah bersama Ismail?",["Ibrahim","Musa","Nuh"],0],["Surah Al-Ikhlas terdiri dari berapa ayat?",["Tiga","Empat","Lima"],1]];
+const grid=()=>`<div class="jalan" role="img" aria-label="${S.n} dari ${A.length} ayat dihafal">${A.map((_,i)=>`<i class="${i<S.n?"on":""}"></i>`).join("")}</div>`;
+const kemarin=()=>{const d=new Date();d.setDate(d.getDate()-1);return d.toLocaleDateString("sv")};
+const runtun=()=>S.t==hari()||S.t==kemarin()?S.s||1:0;
+function tampil(){
+nav.innerHTML=["Beranda","Hafalan","Belajar","Kuis"].map(k=>`<button aria-current="${k==tab}" data-t="${k}">${k}</button>`).join("");
+const sudah=S.t==hari(),a=A[sudah?S.n-1:S.n];
+if(tab=="Beranda")isi.innerHTML=`<h2>Assalamu’alaikum 👋</h2><p>${sudah?"MasyaAllah, target hari ini sudah tercapai.":"Satu ayat hari ini, yuk. Tidak perlu terburu-buru."}</p><div class="box"><b>Perjalanan hafalanmu</b>${grid()}<p>${S.n} dari ${A.length} ayat. Runtun ${runtun()} hari.</p><button class="go" data-t="Hafalan">${sudah?"Ulangi hafalan":"Mulai ayat hari ini"}</button></div><div class="box"><b>Hadis pilihan</b><p>Sebaik-baik kalian adalah yang mempelajari Al-Qur’an dan mengajarkannya. (HR. Bukhari no. 5027)</p></div>`;
+else if(tab=="Belajar")isi.innerHTML=Object.keys(M).map(k=>`<div class="box"><h2>${k}</h2>`+M[k].map(([j,t])=>`<details><summary>${j}</summary><p>${t}</p></details>`).join("")+"</div>").join("");
+else if(tab=="Kuis"){const x=K[q];isi.innerHTML=x?`<div class="box"><small>Soal ${q+1} dari ${K.length}</small><h2>${x[0]}</h2>${x[1].map((o,i)=>`<button class="pil" data-j="${i}" ${pilih!==null?"disabled":""}>${o}${pilih!==null&&i==x[2]?" ✓":pilih===i?" ✗":""}</button>`).join("")}${pilih!==null?`<p>${pilih==x[2]?"Benar, hebat!":"Belum tepat. Jawabannya: "+x[1][x[2]]+"."}</p><button class="go" id="next">Lanjut</button>`:""}</div>`:`<div class="box"><h2>Skor kamu: ${skor} dari ${K.length}</h2><button class="go" id="ulang">Main lagi</button></div>`}
+else isi.innerHTML=`<h2>Satu hari satu ayat</h2>${grid()}`+(a?`<div class="box"><b>${a[0]}</b>${ayat(a)}<button class="go" id="ok" ${sudah?"disabled":""}>${sudah?"Selesai, lanjut besok":"Saya sudah hafal"}</button></div>`:"<p>Alhamdulillah, semua ayat sudah selesai. Terus ulangi hafalanmu.</p>")+(S.n?"<h2>Muraja’ah</h2>"+A.slice(0,S.n).reverse().map(x=>`<details><summary>${x[0]}</summary>${ayat(x)}</details>`).join(""):"");
+}
+document.addEventListener("click",e=>{
+const b=e.target.closest("button");if(!b)return;
+if(b.dataset.t){tab=b.dataset.t;scrollTo(0,0)}
+if(b.dataset.j){pilih=+b.dataset.j;if(pilih==K[q][2])skor++}
+if(b.id=="next"){q++;pilih=null}
+if(b.id=="ulang"){q=skor=0;pilih=null}
+if(b.id=="ok"){S={n:S.n+1,t:hari(),s:runtun()+1};try{localStorage.setItem("smb",JSON.stringify(S))}catch(e){}}
+tampil()});
+tampil();
+</script>
+</body>
+</html>
