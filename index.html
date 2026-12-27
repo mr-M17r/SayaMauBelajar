@@ -35,6 +35,7 @@ body{font-size:17px}button{min-height:48px;border-radius:12px}header{padding:18p
 <main>
 <nav id="nav" aria-label="Menu utama"></nav>
 <section id="isi" aria-live="polite"></section>
+<p><small>Audio: Mishary Rashid Alafasy, <a href="https://everyayah.com/" style="color:inherit">everyayah.com</a>.</small></p>
 <p><small>Versi awal berisi ringkasan. Cocokkan teks Arab dengan mushaf Kemenag, periksa nomor hadis, dan minta ustaz meninjau sebelum disebarkan. Arti ayat adalah terjemahan bebas, bukan terjemahan resmi.</small></p>
 </main>
 <script>
@@ -99,12 +100,29 @@ const M={
 ["Ilyas, Ilyasa, Yunus","Ilyas dan Ilyasa berdakwah kepada Bani Israil. Yunus diselamatkan dari perut ikan."],
 ["Zakaria, Yahya, Isa","Zakaria dikaruniai Yahya di usia tua. Isa lahir dari Maryam dan menerima Injil."],
 ["Muhammad ﷺ","Nabi dan rasul terakhir (QS. 33:40)."]],
+"Bacaan Salat":[
+["Takbir","Allahu akbar."],
+["Iftitah (salah satu pilihan)","Allahumma ba’id baini wa baina khathayaya kama ba’adta bainal masyriqi wal maghrib, dan seterusnya (HR. Bukhari no. 744; Muslim no. 598). Pelajari lafaz lengkapnya bersama guru."],
+["Al-Fatihah","Buka menu Al-Qur’an, Juz 1, untuk teks, arti, dan audio."],
+["Rukuk","Subhana rabbiyal ‘azhim: Mahasuci Tuhanku Yang Mahaagung (HR. Muslim no. 772)."],
+["I’tidal","Sami’allahu liman hamidah, rabbana wa lakal hamd (HR. Bukhari no. 789)."],
+["Sujud","Subhana rabbiyal a’la: Mahasuci Tuhanku Yang Mahatinggi (HR. Muslim no. 772)."],
+["Duduk antara dua sujud","Rabbighfir li: Tuhanku, ampunilah aku (HR. Abu Dawud no. 874)."],
+["Tasyahud","At-tahiyyatu lillahi was-shalawatu wat-thayyibat. As-salamu ‘alaika ayyuhan-nabiyyu wa rahmatullahi wa barakatuh. As-salamu ‘alaina wa ‘ala ‘ibadillahis-shalihin. Asyhadu alla ilaha illallah, wa asyhadu anna Muhammadan ‘abduhu wa rasuluh (HR. Bukhari no. 831)."],
+["Salam","As-salamu ‘alaikum wa rahmatullah, ke kanan lalu ke kiri."]],
 "Sirah":[
-["Sekitar 570 M: kelahiran","Lahir di Makkah pada Tahun Gajah."],
+["Sekitar 570 M: kelahiran","Lahir di Makkah pada Tahun Gajah. Ayahnya, Abdullah, wafat lebih dahulu."],
+["Masa kecil dan muda","Disusui Halimah, ditinggal wafat ibunya saat kecil, diasuh kakeknya lalu pamannya, Abu Thalib. Dikenal sebagai Al-Amin."],
+["Pernikahan","Menikah dengan Khadijah sekitar usia 25 tahun."],
 ["610 M: wahyu pertama","Turun di Gua Hira: awal Surah Al-‘Alaq (HR. Bukhari no. 3)."],
-["622 M: hijrah","Pindah ke Madinah. Peristiwa ini menjadi awal kalender Hijriah."],
+["Dakwah di Makkah","Dimulai secara tertutup, lalu terang-terangan. Kaum muslimin ditekan, sebagian hijrah ke Habasyah."],
+["Tahun kesedihan dan Isra Mikraj","Khadijah dan Abu Thalib wafat. Isra disebut dalam QS. 17:1."],
+["622 M: hijrah","Pindah ke Madinah, mempersaudarakan Muhajirin dan Anshar. Awal kalender Hijriah."],
+["624–627 M: ujian di Madinah","Perang Badar, Uhud, dan Khandaq."],
+["628 M: Hudaibiyah","Perjanjian damai dengan Quraisy."],
 ["630 M: Fathu Makkah","Makkah dibuka dan berhala di sekitar Ka’bah disingkirkan."],
-["632 M: wafat","Wafat di Madinah setelah Haji Wada’."]],
+["632 M: Haji Wada’ dan wafat","Menyampaikan pesan terakhir kepada umat, lalu wafat di Madinah."],
+["Rujukan sirah","Sirah Ibnu Hisyam dan Ar-Rahiq Al-Makhtum. Cocokkan rincian riwayat bersama guru."]],
 "Perjalanan Islam":[
 ["632–661: Khulafaur Rasyidin","Abu Bakar, Umar, Utsman, dan Ali."],
 ["661–750: Umayyah","Berpusat di Damaskus; wilayah meluas hingga Andalusia."],
@@ -142,7 +160,7 @@ let html="";
 for(let su=s1;su<=Math.min(114,a2==1?s2-1:s2);su++){
 C[su]=C[su]||(await ambil(`translation/sura/${kunci}/${su}`)).result;
 const v=C[su].filter(x=>(su>s1||+x.aya>=a1)&&(su<s2||+x.aya<a2));
-html+=`<details ${su==s1?"open":""}><summary>${su}. ${aman(nama[su]||"Surah "+su)} (ayat ${v[0].aya}–${v[v.length-1].aya})</summary>`+v.map(x=>`<div class="box"><small>${su}:${x.aya}</small><p class="ar q" lang="ar">${aman(x.arabic_text)}</p><p>${aman(x.translation)}</p>${x.footnotes?`<details><summary>Catatan</summary><p>${aman(x.footnotes)}</p></details>`:""}</div>`).join("")+"</details>"}
+html+=`<details ${su==s1?"open":""}><summary>${su}. ${aman(nama[su]||"Surah "+su)} (ayat ${v[0].aya}–${v[v.length-1].aya})</summary>`+v.map(x=>`<div class="box"><small>${su}:${x.aya}</small><p class="ar q" lang="ar">${aman(x.arabic_text)}</p>${suara(su,x.aya)}<p>${aman(x.translation)}</p>${x.footnotes?`<details><summary>Catatan</summary><p>${aman(x.footnotes)}</p></details>`:""}</div>`).join("")+"</details>"}
 if(tab=="Qur’an"&&n==juz)isi.innerHTML=kepala+html+`<p><small>Sumber: QuranEnc.com. ${aman(versi)}.</small></p>`;
 }catch(e){if(tab=="Qur’an"&&n==juz)isi.innerHTML=kepala+'<p>Ayat gagal dimuat. Periksa internet, lalu coba lagi.</p><button class="go" data-t="Qur’an">Coba lagi</button>'}}
 document.addEventListener("change",e=>{if(e.target.id=="juz"){juz=+e.target.value;quran()}});
@@ -160,6 +178,7 @@ if(kini())isi.innerHTML=kepala+`<div class="box"><b>${HB[k]} no. ${n}</b><p clas
 }catch(e){if(kini())isi.innerHTML=kepala+"<p>Hadis ini tidak bisa dimuat. Coba nomor lain atau periksa internet.</p>"}}
 document.addEventListener("change",e=>{if(e.target.id=="kitab"){kitab=e.target.value;no=1;hadis()}if(e.target.id=="no"){no=Math.max(1,parseInt(e.target.value)||1);hadis()}});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-h]");if(b){no=Math.max(1,no+Number(b.dataset.h));hadis()}});
+const suara=(u,a)=>{const p=n=>String(n).padStart(3,"0");return `<audio controls preload="none" style="width:100%" src="https://everyayah.com/data/Alafasy_128kbps/${p(u)}${p(a)}.mp3"></audio>`};
 function tampil(){
 nav.innerHTML=["Beranda","Qur’an","Hadis","Belajar"].map(k=>`<button aria-current="${k==tab}" data-t="${k}">${k}</button>`).join("");
 const sudah=S.t==hari();
@@ -179,7 +198,7 @@ await siap();
 C[su]=C[su]||(await ambil(`translation/sura/${kunci}/${su}`)).result;
 if(!kini())return;
 const v=C[su],h=S.h[su]||0,sudah=S.t==hari(),x=v[h];
-const kartu=y=>`<p class="ar q" lang="ar">${aman(y.arabic_text)}</p><p>${aman(y.translation)}</p>`;
+const kartu=y=>`<p class="ar q" lang="ar">${aman(y.arabic_text)}</p>${suara(su,y.aya)}<p>${aman(y.translation)}</p>`;
 isi.innerHTML=kepala()+grid(h,v.length)+`<p>${h} dari ${v.length} ayat di surah ini.</p>`+(sudah?`<div class="box"><b>Target hari ini tercapai.</b><p>Ayat baru terbuka besok. Ulangi hafalanmu di bawah.</p></div>`:x?`<div class="box"><b>Ayat ${x.aya}</b>${kartu(x)}<button class="go pil" id="ok">Saya sudah hafal</button></div>`:"<p>Surah ini selesai. Pilih surah berikutnya.</p>")+(h?"<h2>Muraja’ah</h2>"+v.slice(0,h).reverse().map(y=>`<details><summary>Ayat ${y.aya}</summary>${kartu(y)}</details>`).join(""):"")+`<p><small>Sumber: QuranEnc.com. ${aman(versi)}.</small></p>`;
 }catch(e){if(kini())isi.innerHTML=kepala()+'<p>Ayat gagal dimuat. Periksa internet.</p><button class="go" data-t="Hafalan">Coba lagi</button>'}}
 if(!S.h){S.h={};let r=S.n||0;for(const [u,j] of [[1,7],[112,4],[113,5],[114,6]]){const k=Math.min(r,j);if(k)S.h[u]=k;r-=k}S.su=1}
