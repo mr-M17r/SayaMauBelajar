@@ -21,12 +21,13 @@ details{border-bottom:1px solid var(--line);padding:10px 0}summary{font-weight:7
 small{color:var(--soft)}
 header{background:#0b4f4c;color:#fff;border-radius:0 0 24px 24px;padding:24px 16px}header div{max-width:608px;margin:auto}header small{color:#cde9e4}
 main{padding-bottom:96px}
-nav{position:fixed;bottom:0;left:0;right:0;margin:0;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;background:var(--card);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+nav{position:fixed;bottom:0;left:0;right:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--card);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
 .jalan{display:grid;grid-template-columns:repeat(11,1fr);gap:6px;margin:12px 0}.jalan i{aspect-ratio:1;border-radius:4px;background:var(--line);transform:rotate(45deg) scale(.7)}.jalan i.on{background:#d99a20}
 .pil{display:block;width:100%;text-align:left;margin:8px 0}
 button:focus-visible,summary:focus-visible{outline:3px solid #d99a20}
-nav button{padding:8px 2px;font-size:.72rem}input,select{margin:6px 0;width:100%;font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}.q{font-family:"Amiri Quran",Amiri,serif}
+nav button{padding:8px 2px;font-size:.9rem;min-height:48px;border-color:transparent}input,select{margin:6px 0;width:100%;font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}.q{font-family:"Amiri Quran",Amiri,serif}
+body{font-size:17px}button{min-height:48px;border-radius:12px}header{padding:18px 16px;border-radius:0}h1{font-size:1.5rem}h2{margin:20px 0 8px}.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}details.box>summary{font-size:1.1rem}
 </style>
 </head>
 <body>
@@ -126,12 +127,12 @@ if(kini())isi.innerHTML=kepala+`<div class="box"><b>${HB[k]} no. ${n}</b><p clas
 document.addEventListener("change",e=>{if(e.target.id=="kitab"){kitab=e.target.value;no=1;hadis()}if(e.target.id=="no"){no=Math.max(1,parseInt(e.target.value)||1);hadis()}});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-h]");if(b){no=Math.max(1,no+Number(b.dataset.h));hadis()}});
 function tampil(){
-nav.innerHTML=["Beranda","Qur’an","Hafalan","Hadis","Belajar","Kuis"].map(k=>`<button aria-current="${k==tab}" data-t="${k}">${k}</button>`).join("");
+nav.innerHTML=["Beranda","Qur’an","Hadis","Belajar"].map(k=>`<button aria-current="${k==tab}" data-t="${k}">${k}</button>`).join("");
 const sudah=S.t==hari(),a=A[sudah?S.n-1:S.n];
-if(tab=="Beranda")isi.innerHTML=`<h2>Assalamu’alaikum 👋</h2><p>${sudah?"MasyaAllah, target hari ini sudah tercapai.":"Satu ayat hari ini, yuk. Tidak perlu terburu-buru."}</p><div class="box"><b>Perjalanan hafalanmu</b>${grid()}<p>${S.n} dari ${A.length} ayat. Runtun ${runtun()} hari.</p><button class="go" data-t="Hafalan">${sudah?"Ulangi hafalan":"Mulai ayat hari ini"}</button></div><div class="box"><b>Hadis pilihan</b><p>Sebaik-baik kalian adalah yang mempelajari Al-Qur’an dan mengajarkannya. (HR. Bukhari no. 5027)</p></div>`;
+if(tab=="Beranda")isi.innerHTML=`<h2>Assalamu’alaikum</h2><div class="box"><b>${sudah?"Target hari ini tercapai":"Ayat hari ini menunggumu"}</b><p>${S.n} dari ${A.length} ayat dihafal, runtun ${runtun()} hari.</p><button class="go pil" data-t="Hafalan">${sudah?"Ulangi hafalan":"Mulai menghafal"}</button></div><div class="menu"><button data-t="Qur’an">Baca Al-Qur’an</button><button data-t="Hadis">Cari hadis</button><button data-t="Belajar">Materi belajar</button><button data-t="Kuis">Kuis</button></div>`;
 else if(tab=="Qur’an")quran();
 else if(tab=="Hadis")hadis();
-else if(tab=="Belajar")isi.innerHTML=Object.keys(M).map(k=>`<div class="box"><h2>${k}</h2>`+M[k].map(([j,t])=>`<details><summary>${j}</summary><p>${t}</p></details>`).join("")+"</div>").join("");
+else if(tab=="Belajar")isi.innerHTML=Object.keys(M).map(k=>`<details class="box"><summary>${k}</summary>`+M[k].map(([j,t])=>`<details><summary>${j}</summary><p>${t}</p></details>`).join("")+"</details>").join("");
 else if(tab=="Kuis"){const x=K[q];isi.innerHTML=x?`<div class="box"><small>Soal ${q+1} dari ${K.length}</small><h2>${x[0]}</h2>${x[1].map((o,i)=>`<button class="pil" data-j="${i}" ${pilih!==null?"disabled":""}>${o}${pilih!==null&&i==x[2]?" ✓":pilih===i?" ✗":""}</button>`).join("")}${pilih!==null?`<p>${pilih==x[2]?"Benar, hebat!":"Belum tepat. Jawabannya: "+x[1][x[2]]+"."}</p><button class="go" id="next">Lanjut</button>`:""}</div>`:`<div class="box"><h2>Skor kamu: ${skor} dari ${K.length}</h2><button class="go" id="ulang">Main lagi</button></div>`}
 else isi.innerHTML=`<h2>Satu hari satu ayat</h2>${grid()}`+(a?`<div class="box"><b>${a[0]}</b>${ayat(a)}<button class="go" id="ok" ${sudah?"disabled":""}>${sudah?"Selesai, lanjut besok":"Saya sudah hafal"}</button></div>`:"<p>Alhamdulillah, semua ayat sudah selesai. Terus ulangi hafalanmu.</p>")+(S.n?"<h2>Muraja’ah</h2>"+A.slice(0,S.n).reverse().map(x=>`<details><summary>${x[0]}</summary>${ayat(x)}</details>`).join(""):"");
 }
