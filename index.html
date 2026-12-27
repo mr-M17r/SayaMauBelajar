@@ -33,10 +33,12 @@ nav{position:fixed;bottom:0;left:0;right:0;margin:0;display:grid;grid-template-c
 button:focus-visible,summary:focus-visible{outline:3px solid #d99a20}
 nav button{padding:8px 2px;font-size:.9rem;min-height:48px;border-color:transparent}input,select{margin:6px 0;width:100%;font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}.q{font-family:"Amiri Quran",Amiri,serif}
 body{font-size:17px}button{min-height:48px;border-radius:12px}header{padding:18px 16px;border-radius:0}h1{font-size:1.5rem}h2{margin:20px 0 8px}.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}details.box>summary{font-size:1.1rem}
+header{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2248%22%20fill%3D%22none%22%20stroke%3D%22%23f3c969%22%20stroke-opacity%3D%22.22%22%3E%3Cpath%20d%3D%22M12%2012h24v24H12zM24%207l17%2017-17%2017L7%2024z%22/%3E%3C/svg%3E"),linear-gradient(135deg,#073b3a,#11776b);border-bottom:4px solid #e0aa35;border-radius:0 0 24px 24px;padding:28px 16px;text-align:center}h1{font-size:1.7rem}header p{margin:8px 0 0;color:#ffe3a1;font-weight:700;font-size:.85rem}
+.box{box-shadow:0 4px 14px #0b4f4c1f;border-top:3px solid #e0aa35}.menu button{min-height:96px;font-weight:700;box-shadow:0 4px 14px #0b4f4c1f}.menu span,nav span{display:block;font-size:1.6rem}nav span{font-size:1.2rem}h2{color:var(--acc)}
 </style>
 </head>
 <body>
-<header><div><h1>SAYA MAU BELAJAR</h1><small>Belajar Islam, selangkah setiap hari</small></div></header>
+<header><div><h1>SAYA MAU BELAJAR</h1><p>AYO BELAJAR, BELAJAR TERUS DAN TERUS BELAJAR.</p></div></header>
 <main>
 <nav id="nav" aria-label="Menu utama"></nav>
 <section id="isi" aria-live="polite"></section>
@@ -140,10 +142,10 @@ try{S=JSON.parse(localStorage.getItem("smb"))||S}catch(e){}
 const hari=()=>new Date().toLocaleDateString("sv");
 const ayat=a=>`<p class="ar" lang="ar">${a[1]}</p><p>${a[2]}</p>`;
 let tab="Beranda",q=0,skor=0,pilih=null;
-const BANK=[["Rukun Islam ada berapa?", "Lima", "Enam", "Tujuh"], ["Rukun iman ada berapa?", "Enam", "Lima", "Tujuh"], ["Tingkatan ibadah seakan melihat Allah disebut…", "Ihsan", "Iman", "Ilmu"], ["Wahyu pertama turun di…", "Gua Hira", "Gua Tsur", "Uhud"], ["Hijrah Nabi ﷺ menuju…", "Madinah", "Thaif", "Yerusalem"], ["Malaikat pembawa wahyu adalah…", "Jibril", "Mikail", "Israfil"], ["Kitab yang diterima Nabi Daud?", "Zabur", "Taurat", "Injil"], ["Kitab yang diterima Nabi Musa?", "Taurat", "Zabur", "Injil"], ["Nabi yang membangun Ka’bah bersama Ismail?", "Ibrahim", "Nuh", "Musa"], ["Nabi yang diselamatkan dari perut ikan?", "Yunus", "Yusuf", "Hud"], ["Salat Magrib berjumlah…", "3 rakaat", "2 rakaat", "4 rakaat"], ["Salat Subuh berjumlah…", "2 rakaat", "3 rakaat", "4 rakaat"], ["Bacaan wajib pada setiap rakaat?", "Al-Fatihah", "Al-Ikhlas", "Iftitah"], ["Pengganti wudu saat tidak ada air?", "Tayamum", "Istinja", "Mandi"], ["Dalil wudu ada pada surah…", "Al-Ma’idah ayat 6", "Al-Baqarah ayat 183", "Al-Isra ayat 1"], ["Golongan penerima zakat ada…", "Delapan", "Lima", "Sepuluh"], ["Puasa Ramadan dimulai sejak…", "Terbit fajar", "Terbit matahari", "Tengah malam"], ["Lupa makan saat puasa, maka…", "Lanjutkan puasa", "Puasa batal", "Bayar fidyah"], ["Puncak haji di…", "Arafah", "Madinah", "Thaif"], ["Khalifah pertama adalah…", "Abu Bakar", "Umar", "Ali"], ["Surah Al-Ikhlas berapa ayat?", "Empat", "Tiga", "Lima"], ["Bertemu huruf ب, nun mati dibaca…", "Iqlab", "Izhar", "Idgham"], ["Contoh huruf qalqalah?", "ق", "م", "س"], ["Fathah Makkah terjadi tahun…", "630 M", "610 M", "622 M"]];
+const BANK={"Pemula": [["Rukun Islam ada berapa?", "Lima", "Enam", "Tujuh", "Syahadat, salat, zakat, puasa, haji."], ["Rukun iman ada berapa?", "Enam", "Lima", "Tujuh", "Allah, malaikat, kitab, rasul, hari akhir, takdir."], ["Salat Subuh berjumlah…", "2 rakaat", "3 rakaat", "4 rakaat", "Subuh dua rakaat."], ["Salat Magrib berjumlah…", "3 rakaat", "2 rakaat", "4 rakaat", "Magrib tiga rakaat."], ["Kitab suci umat Islam?", "Al-Qur’an", "Zabur", "Injil", "Al-Qur’an kitab penutup."], ["Nabi terakhir adalah…", "Muhammad ﷺ", "Isa", "Musa", "QS. 33:40."], ["Malaikat pembawa wahyu?", "Jibril", "Mikail", "Israfil", "Jibril menyampaikan wahyu."], ["Ucapan sebelum makan?", "Bismillah", "Takbir", "Salam", "HR. Bukhari no. 5376."], ["Puasa wajib dikerjakan pada bulan…", "Ramadan", "Syawal", "Rajab", "QS. 2:183–185."], ["Kiblat salat adalah…", "Ka’bah", "Masjid Nabawi", "Gua Hira", "QS. 2:144."]], "Menengah": [["Wahyu pertama turun di…", "Gua Hira", "Gua Tsur", "Uhud", "HR. Bukhari no. 3."], ["Hijrah Nabi ﷺ menuju…", "Madinah", "Thaif", "Yerusalem", "Hijrah tahun 622 M."], ["Dalil wudu ada pada…", "Al-Ma’idah 6", "Al-Baqarah 183", "Al-Isra 1", "QS. 5:6."], ["Pengganti wudu tanpa air?", "Tayamum", "Istinja", "Mandi", "QS. 5:6."], ["Golongan penerima zakat?", "Delapan", "Lima", "Sepuluh", "QS. 9:60."], ["Lupa makan saat puasa?", "Lanjutkan puasa", "Puasa batal", "Bayar fidyah", "HR. Bukhari no. 1933."], ["Nabi yang membangun Ka’bah bersama Ismail?", "Ibrahim", "Nuh", "Musa", "QS. 2:127."], ["Kitab Nabi Daud?", "Zabur", "Taurat", "Injil", "QS. 4:163."], ["Puncak ibadah haji di…", "Arafah", "Madinah", "Thaif", "Wukuf di Arafah."], ["Khalifah pertama?", "Abu Bakar", "Umar", "Ali", "Memimpin setelah Nabi ﷺ wafat."]], "Mahir": [["Nun mati bertemu ب dibaca…", "Iqlab", "Izhar", "Idgham", "Bunyi nun berubah menjadi mim."], ["Contoh huruf qalqalah?", "ق", "م", "س", "Huruf qalqalah: ق ط ب ج د."], ["Ragu jumlah rakaat, ambil…", "Yang diyakini", "Yang terbanyak", "Ulangi wudu", "HR. Muslim no. 571."], ["Fathu Makkah terjadi tahun…", "630 M", "610 M", "624 M", "Tahun 8 Hijriah."], ["Perjanjian damai tahun 628 M?", "Hudaibiyah", "Aqabah", "Badar", "Perjanjian dengan Quraisy."], ["Perang besar pertama?", "Badar", "Uhud", "Khandaq", "Terjadi tahun 2 Hijriah."], ["Nisab emas zakat mal umumnya…", "85 gram", "25 gram", "200 gram", "Kadar zakatnya 2,5%."], ["Ibu kota Abbasiyah?", "Baghdad", "Damaskus", "Kairo", "Berkuasa 750–1258."], ["Surah tentang kisah Yusuf?", "Surah ke-12", "Surah ke-19", "Surah ke-28", "QS. Yusuf."], ["Berapa lama Nuh berdakwah menurut QS. 29:14?", "950 tahun", "500 tahun", "100 tahun", "Seribu tahun kurang lima puluh."]]};
 const acak=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
-const soal=()=>acak(BANK).slice(0,10).map(([t,b,...l])=>{const o=acak([b,...l]);return [t,o,o.indexOf(b)]});
-let K=soal();
+const soal=l=>acak(BANK[l]).map(([t,b,c,d,p])=>{const o=acak([b,c,d]);return [t,o,o.indexOf(b),p]});
+let level=null,K=[];
 const grid=(h,n)=>`<progress max="${n}" value="${h}" style="width:100%" aria-label="${h} dari ${n} ayat"></progress>`;
 const kemarin=()=>{const d=new Date();d.setDate(d.getDate()-1);return d.toLocaleDateString("sv")};
 const runtun=()=>S.t==hari()||S.t==kemarin()?S.s||1:0;
@@ -188,13 +190,16 @@ document.addEventListener("change",e=>{if(e.target.id=="kitab"){kitab=e.target.v
 document.addEventListener("click",e=>{const b=e.target.closest("[data-h]");if(b){no=Math.max(1,no+Number(b.dataset.h));hadis()}});
 const suara=(u,a)=>{const p=n=>String(n).padStart(3,"0");return `<audio controls preload="none" style="width:100%" src="https://everyayah.com/data/Alafasy_128kbps/${p(u)}${p(a)}.mp3"></audio>`};
 function tampil(){
-nav.innerHTML=["Beranda","Qur’an","Hadis","Belajar"].map(k=>`<button aria-current="${k==tab}" data-t="${k}">${k}</button>`).join("");
+nav.innerHTML=["Beranda","Qur’an","Hadis","Belajar"].map(k=>`<button aria-current="${k==tab}" data-t="${k}"><span aria-hidden="true">${{Beranda:"🏠","Qur’an":"📖",Hadis:"📜",Belajar:"🎓"}[k]}</span>${k}</button>`).join("");
 const sudah=S.t==hari();
-if(tab=="Beranda")isi.innerHTML=`<h2>Assalamu’alaikum</h2><div class="box"><b>${sudah?"Target hari ini tercapai":"Ayat hari ini menunggumu"}</b><p>${S.n} dari ${TOTAL} ayat dihafal, runtun ${runtun()} hari.</p><button class="go pil" data-t="Hafalan">${sudah?"Ulangi hafalan":"Mulai menghafal"}</button></div><div class="menu"><button data-t="Qur’an">Baca Al-Qur’an</button><button data-t="Hadis">Cari hadis</button><button data-t="Belajar">Materi belajar</button><button data-t="Kuis">Kuis</button></div>`;
+if(tab=="Beranda")isi.innerHTML=`<h2>Assalamu’alaikum warahmatullahi wabarakatuh 👋</h2><p>Semoga Allah memberkahi belajarmu hari ini.</p><div class="box"><b>${sudah?"Target hari ini tercapai":"Ayat hari ini menunggumu"}</b><p>${S.n} dari ${TOTAL} ayat dihafal, runtun ${runtun()} hari.</p><button class="go pil" data-t="Hafalan">${sudah?"Ulangi hafalan":"Mulai menghafal"}</button></div><div class="menu"><button data-t="Qur’an"><span aria-hidden="true">📖</span>Baca Al-Qur’an</button><button data-t="Hadis"><span aria-hidden="true">📜</span>Cari hadis</button><button data-t="Belajar"><span aria-hidden="true">🎓</span>Materi belajar</button><button data-t="Kuis"><span aria-hidden="true">🏆</span>Kuis bertingkat</button></div>`;
 else if(tab=="Qur’an")quran();
 else if(tab=="Hadis")hadis();
 else if(tab=="Belajar")isi.innerHTML=Object.keys(M).map(k=>`<details class="box"><summary>${k}</summary>`+M[k].map(([j,t])=>`<details><summary>${j}</summary><p>${t}</p></details>`).join("")+"</details>").join("");
-else if(tab=="Kuis"){const x=K[q];isi.innerHTML=x?`<div class="box"><small>Soal ${q+1} dari ${K.length}</small><h2>${x[0]}</h2>${x[1].map((o,i)=>`<button class="pil" data-j="${i}" ${pilih!==null?"disabled":""}>${o}${pilih!==null&&i==x[2]?" ✓":pilih===i?" ✗":""}</button>`).join("")}${pilih!==null?`<p>${pilih==x[2]?"Benar, hebat!":"Belum tepat. Jawabannya: "+x[1][x[2]]+"."}</p><button class="go" id="next">Lanjut</button>`:""}</div>`:`<div class="box"><h2>Skor kamu: ${skor} dari ${K.length}</h2><button class="go" id="ulang">Main lagi</button></div>`}
+else if(tab=="Kuis"){const x=K[q];
+isi.innerHTML=!level?`<h2>Pilih tingkat</h2>`+[["Pemula","⭐","Dasar iman dan ibadah"],["Menengah","⭐⭐","Fikih, nabi, dan sirah"],["Mahir","⭐⭐⭐","Tajwid dan sejarah"]].map(([n,i,d])=>`<button class="pil box" data-l="${n}"><b>${i} ${n}</b><br><small>${d}. Skor terbaik: ${(S.k||{})[n]||0}/10</small></button>`).join(""):
+x?`<div class="box"><small>${level}, soal ${q+1} dari ${K.length}</small>${grid(q,K.length)}<h2>${x[0]}</h2>${x[1].map((o,i)=>`<button class="pil" data-j="${i}" ${pilih!==null?"disabled":""}>${o}${pilih!==null&&i==x[2]?" ✅":pilih===i?" ❌":""}</button>`).join("")}${pilih!==null?`<p><b>${pilih==x[2]?"Benar, hebat!":"Belum tepat."}</b> ${x[3]}</p><button class="go" id="next">Lanjut</button>`:""}</div>`:
+`<div class="box"><h2>Skor ${level}: ${skor} dari ${K.length}</h2><p>${skor>=8?"MasyaAllah, coba tingkat berikutnya.":"Pelajari lagi materinya, lalu ulangi."}</p><button class="go" id="ulang">Pilih tingkat</button> <button data-t="Belajar">Buka materi</button></div>`}
 else hafal();
 }
 async function hafal(){
@@ -216,8 +221,9 @@ document.addEventListener("click",e=>{
 const b=e.target.closest("button");if(!b)return;
 if(b.dataset.t){tab=b.dataset.t;scrollTo(0,0)}
 if(b.dataset.j){pilih=+b.dataset.j;if(pilih==K[q][2])skor++}
-if(b.id=="next"){q++;pilih=null}
-if(b.id=="ulang"){q=skor=0;pilih=null;K=soal()}
+if(b.dataset.l){level=b.dataset.l;K=soal(level);q=skor=0;pilih=null}
+if(b.id=="next"){q++;pilih=null;if(q==K.length){S.k=S.k||{};S.k[level]=Math.max(S.k[level]||0,skor);simpan()}}
+if(b.id=="ulang"){level=null}
 if(b.id=="ok"&&S.t!=hari()){S.s=runtun()+1;S.t=hari();S.n=(S.n||0)+1;S.h[S.su]=(S.h[S.su]||0)+1;simpan()}
 tampil()});
 tampil();
