@@ -95,18 +95,14 @@ const M={
 ["750–1258: Abbasiyah","Berpusat di Baghdad; ilmu pengetahuan berkembang pesat."],
 ["Sekitar 1299–1922: Utsmaniyah","Menaklukkan Konstantinopel pada 1453."],
 ["Sejak abad ke-13: Nusantara","Samudera Pasai tumbuh, disusul Demak, Aceh, dan lainnya. Waktu awal masuknya Islam masih diperdebatkan sejarawan."]]};
-const A=[];
-[["Al-Fatihah",["بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ|Dengan nama Allah Yang Maha Pengasih, Maha Penyayang.","الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ|Segala puji bagi Allah, Tuhan seluruh alam.","الرَّحْمَٰنِ الرَّحِيمِ|Yang Maha Pengasih, Maha Penyayang.","مَالِكِ يَوْمِ الدِّينِ|Pemilik hari pembalasan.","إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ|Hanya kepada-Mu kami menyembah dan meminta pertolongan.","اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ|Tunjukilah kami jalan yang lurus.","صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ|Jalan orang yang Engkau beri nikmat, bukan yang dimurkai dan bukan yang sesat."]],
-["Al-Ikhlas",["قُلْ هُوَ اللَّهُ أَحَدٌ|Katakanlah: Dialah Allah Yang Maha Esa.","اللَّهُ الصَّمَدُ|Allah tempat bergantung.","لَمْ يَلِدْ وَلَمْ يُولَدْ|Dia tidak beranak dan tidak diperanakkan.","وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ|Tidak ada satu pun yang setara dengan-Nya."]],
-["Al-Falaq",["قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ|Katakanlah: aku berlindung kepada Tuhan waktu subuh,","مِنْ شَرِّ مَا خَلَقَ|dari kejahatan makhluk-Nya,","وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ|dari kejahatan malam bila telah gelap,","وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ|dari kejahatan peniup pada buhul,","وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ|dan dari kejahatan pendengki bila ia dengki."]],
-["An-Nas",["قُلْ أَعُوذُ بِرَبِّ النَّاسِ|Katakanlah: aku berlindung kepada Tuhan manusia,","مَلِكِ النَّاسِ|Raja manusia,","إِلَٰهِ النَّاسِ|sembahan manusia,","مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ|dari kejahatan pembisik yang bersembunyi,","الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ|yang berbisik ke dalam dada manusia,","مِنَ الْجِنَّةِ وَالنَّاسِ|dari golongan jin dan manusia."]]].forEach(([s,v])=>v.forEach((x,i)=>A.push([s+" ayat "+(i+1),...x.split("|")])));
+const TOTAL=6236;
 let S={n:0,t:""};
 try{S=JSON.parse(localStorage.getItem("smb"))||S}catch(e){}
 const hari=()=>new Date().toLocaleDateString("sv");
 const ayat=a=>`<p class="ar" lang="ar">${a[1]}</p><p>${a[2]}</p>`;
 let tab="Beranda",q=0,skor=0,pilih=null;
 const K=[["Berapa jumlah rukun Islam?",["Lima","Enam","Tujuh"],0],["Di mana wahyu pertama turun?",["Gua Tsur","Gua Hira","Bukit Uhud"],1],["Hijrah Nabi ﷺ menuju ke kota…",["Thaif","Yerusalem","Madinah"],2],["Nabi yang membangun Ka’bah bersama Ismail?",["Ibrahim","Musa","Nuh"],0],["Surah Al-Ikhlas terdiri dari berapa ayat?",["Tiga","Empat","Lima"],1]];
-const grid=()=>`<div class="jalan" role="img" aria-label="${S.n} dari ${A.length} ayat dihafal">${A.map((_,i)=>`<i class="${i<S.n?"on":""}"></i>`).join("")}</div>`;
+const grid=(h,n)=>`<progress max="${n}" value="${h}" style="width:100%" aria-label="${h} dari ${n} ayat"></progress>`;
 const kemarin=()=>{const d=new Date();d.setDate(d.getDate()-1);return d.toLocaleDateString("sv")};
 const runtun=()=>S.t==hari()||S.t==kemarin()?S.s||1:0;
 const J="1:1 2:142 2:253 3:93 4:24 4:148 5:82 6:111 7:88 8:41 9:93 11:6 12:53 15:1 17:1 18:75 21:1 23:1 25:21 27:56 29:46 33:31 36:28 39:32 41:47 46:1 51:31 58:1 67:1 78:1".split(" ").map(x=>x.split(":").map(Number));
@@ -150,21 +146,36 @@ document.addEventListener("change",e=>{if(e.target.id=="kitab"){kitab=e.target.v
 document.addEventListener("click",e=>{const b=e.target.closest("[data-h]");if(b){no=Math.max(1,no+Number(b.dataset.h));hadis()}});
 function tampil(){
 nav.innerHTML=["Beranda","Qur’an","Hadis","Belajar"].map(k=>`<button aria-current="${k==tab}" data-t="${k}">${k}</button>`).join("");
-const sudah=S.t==hari(),a=A[sudah?S.n-1:S.n];
-if(tab=="Beranda")isi.innerHTML=`<h2>Assalamu’alaikum</h2><div class="box"><b>${sudah?"Target hari ini tercapai":"Ayat hari ini menunggumu"}</b><p>${S.n} dari ${A.length} ayat dihafal, runtun ${runtun()} hari.</p><button class="go pil" data-t="Hafalan">${sudah?"Ulangi hafalan":"Mulai menghafal"}</button></div><div class="menu"><button data-t="Qur’an">Baca Al-Qur’an</button><button data-t="Hadis">Cari hadis</button><button data-t="Belajar">Materi belajar</button><button data-t="Kuis">Kuis</button></div>`;
+const sudah=S.t==hari();
+if(tab=="Beranda")isi.innerHTML=`<h2>Assalamu’alaikum</h2><div class="box"><b>${sudah?"Target hari ini tercapai":"Ayat hari ini menunggumu"}</b><p>${S.n} dari ${TOTAL} ayat dihafal, runtun ${runtun()} hari.</p><button class="go pil" data-t="Hafalan">${sudah?"Ulangi hafalan":"Mulai menghafal"}</button></div><div class="menu"><button data-t="Qur’an">Baca Al-Qur’an</button><button data-t="Hadis">Cari hadis</button><button data-t="Belajar">Materi belajar</button><button data-t="Kuis">Kuis</button></div>`;
 else if(tab=="Qur’an")quran();
 else if(tab=="Hadis")hadis();
 else if(tab=="Belajar")isi.innerHTML=Object.keys(M).map(k=>`<details class="box"><summary>${k}</summary>`+M[k].map(([j,t])=>`<details><summary>${j}</summary><p>${t}</p></details>`).join("")+"</details>").join("");
 else if(tab=="Kuis"){const x=K[q];isi.innerHTML=x?`<div class="box"><small>Soal ${q+1} dari ${K.length}</small><h2>${x[0]}</h2>${x[1].map((o,i)=>`<button class="pil" data-j="${i}" ${pilih!==null?"disabled":""}>${o}${pilih!==null&&i==x[2]?" ✓":pilih===i?" ✗":""}</button>`).join("")}${pilih!==null?`<p>${pilih==x[2]?"Benar, hebat!":"Belum tepat. Jawabannya: "+x[1][x[2]]+"."}</p><button class="go" id="next">Lanjut</button>`:""}</div>`:`<div class="box"><h2>Skor kamu: ${skor} dari ${K.length}</h2><button class="go" id="ulang">Main lagi</button></div>`}
-else isi.innerHTML=`<h2>Satu hari satu ayat</h2>${grid()}`+(a?`<div class="box"><b>${a[0]}</b>${ayat(a)}<button class="go" id="ok" ${sudah?"disabled":""}>${sudah?"Selesai, lanjut besok":"Saya sudah hafal"}</button></div>`:"<p>Alhamdulillah, semua ayat sudah selesai. Terus ulangi hafalanmu.</p>")+(S.n?"<h2>Muraja’ah</h2>"+A.slice(0,S.n).reverse().map(x=>`<details><summary>${x[0]}</summary>${ayat(x)}</details>`).join(""):"");
+else hafal();
 }
+async function hafal(){
+const su=S.su,kini=()=>tab=="Hafalan"&&su==S.su;
+const kepala=()=>`<h2>Satu hari satu ayat</h2><select id="surah" aria-label="Pilih surah">${Array.from({length:114},(_,i)=>`<option value="${i+1}" ${i+1==su?"selected":""}>${i+1}. ${aman(nama[i+1]||"Surah "+(i+1))}</option>`).join("")}</select>`;
+isi.innerHTML=kepala()+"<p>Memuat ayat…</p>";
+try{
+await siap();
+C[su]=C[su]||(await ambil(`translation/sura/${kunci}/${su}`)).result;
+if(!kini())return;
+const v=C[su],h=S.h[su]||0,sudah=S.t==hari(),x=v[h];
+const kartu=y=>`<p class="ar q" lang="ar">${aman(y.arabic_text)}</p><p>${aman(y.translation)}</p>`;
+isi.innerHTML=kepala()+grid(h,v.length)+`<p>${h} dari ${v.length} ayat di surah ini.</p>`+(sudah?`<div class="box"><b>Target hari ini tercapai.</b><p>Ayat baru terbuka besok. Ulangi hafalanmu di bawah.</p></div>`:x?`<div class="box"><b>Ayat ${x.aya}</b>${kartu(x)}<button class="go pil" id="ok">Saya sudah hafal</button></div>`:"<p>Surah ini selesai. Pilih surah berikutnya.</p>")+(h?"<h2>Muraja’ah</h2>"+v.slice(0,h).reverse().map(y=>`<details><summary>Ayat ${y.aya}</summary>${kartu(y)}</details>`).join(""):"")+`<p><small>Sumber: QuranEnc.com. ${aman(versi)}.</small></p>`;
+}catch(e){if(kini())isi.innerHTML=kepala()+'<p>Ayat gagal dimuat. Periksa internet.</p><button class="go" data-t="Hafalan">Coba lagi</button>'}}
+if(!S.h){S.h={};let r=S.n||0;for(const [u,j] of [[1,7],[112,4],[113,5],[114,6]]){const k=Math.min(r,j);if(k)S.h[u]=k;r-=k}S.su=1}
+document.addEventListener("change",e=>{if(e.target.id=="surah"){S.su=+e.target.value;simpan();hafal()}});
+function simpan(){try{localStorage.setItem("smb",JSON.stringify(S))}catch(e){}}
 document.addEventListener("click",e=>{
 const b=e.target.closest("button");if(!b)return;
 if(b.dataset.t){tab=b.dataset.t;scrollTo(0,0)}
 if(b.dataset.j){pilih=+b.dataset.j;if(pilih==K[q][2])skor++}
 if(b.id=="next"){q++;pilih=null}
 if(b.id=="ulang"){q=skor=0;pilih=null}
-if(b.id=="ok"){S={n:S.n+1,t:hari(),s:runtun()+1};try{localStorage.setItem("smb",JSON.stringify(S))}catch(e){}}
+if(b.id=="ok"&&S.t!=hari()){S.s=runtun()+1;S.t=hari();S.n=(S.n||0)+1;S.h[S.su]=(S.h[S.su]||0)+1;simpan()}
 tampil()});
 tampil();
 </script>
