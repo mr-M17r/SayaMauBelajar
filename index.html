@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SAYA MAU BELAJAR</title>
 <meta name="claude:search" content="Platform belajar Islam berbahasa Indonesia: dasar Islam, para nabi, sirah, sejarah Islam, dan hafalan Al-Qur’an satu hari satu ayat.">
-<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Figtree:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Amiri+Quran&family=Figtree:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#f3f7f6;--card:#fff;--ink:#10302f;--soft:#4d6b69;--acc:#0b6e69;--on:#fff;--line:#cfe0dd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1f20;--card:#152c2d;--ink:#e6f2ef;--soft:#9dbcb7;--acc:#6fd0c4;--on:#06201e;--line:#294647}}
@@ -21,11 +21,12 @@ details{border-bottom:1px solid var(--line);padding:10px 0}summary{font-weight:7
 small{color:var(--soft)}
 header{background:#0b4f4c;color:#fff;border-radius:0 0 24px 24px;padding:24px 16px}header div{max-width:608px;margin:auto}header small{color:#cde9e4}
 main{padding-bottom:96px}
-nav{position:fixed;bottom:0;left:0;right:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--card);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+nav{position:fixed;bottom:0;left:0;right:0;margin:0;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;background:var(--card);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
 .jalan{display:grid;grid-template-columns:repeat(11,1fr);gap:6px;margin:12px 0}.jalan i{aspect-ratio:1;border-radius:4px;background:var(--line);transform:rotate(45deg) scale(.7)}.jalan i.on{background:#d99a20}
 .pil{display:block;width:100%;text-align:left;margin:8px 0}
 button:focus-visible,summary:focus-visible{outline:3px solid #d99a20}
+nav button{padding:8px 2px;font-size:.72rem}input,select{margin:6px 0;width:100%;font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}.q{font-family:"Amiri Quran",Amiri,serif}
 </style>
 </head>
 <body>
@@ -79,10 +80,51 @@ const K=[["Berapa jumlah rukun Islam?",["Lima","Enam","Tujuh"],0],["Di mana wahy
 const grid=()=>`<div class="jalan" role="img" aria-label="${S.n} dari ${A.length} ayat dihafal">${A.map((_,i)=>`<i class="${i<S.n?"on":""}"></i>`).join("")}</div>`;
 const kemarin=()=>{const d=new Date();d.setDate(d.getDate()-1);return d.toLocaleDateString("sv")};
 const runtun=()=>S.t==hari()||S.t==kemarin()?S.s||1:0;
+const J="1:1 2:142 2:253 3:93 4:24 4:148 5:82 6:111 7:88 8:41 9:93 11:6 12:53 15:1 17:1 18:75 21:1 23:1 25:21 27:56 29:46 33:31 36:28 39:32 41:47 46:1 51:31 58:1 67:1 78:1".split(" ").map(x=>x.split(":").map(Number));
+const API="https://quranenc.com/api/v1/",C={};let juz=30,kunci,versi="",nama={};
+const aman=t=>String(t||"").replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const ambil=async u=>{const r=await fetch(API+u);if(!r.ok)throw Error(r.status);return r.json()};
+async function siap(){
+if(kunci)return;
+const L=(await ambil("translations/list/id?localization=id")).translations;
+const t=L.find(x=>/affairs/.test(x.key))||L.find(x=>/indonesian/.test(x.key));
+try{nama=await ambil("translations/sowar_names?iso_code=id")}catch(e){}
+versi=t.title+", versi "+t.version;kunci=t.key}
+async function quran(){
+const n=juz;
+const kepala=`<h2>Al-Qur’an 30 juz</h2><select id="juz" aria-label="Pilih juz">${J.map((_,i)=>`<option value="${i+1}" ${i+1==n?"selected":""}>Juz ${i+1}</option>`).join("")}</select>`;
+isi.innerHTML=kepala+"<p>Memuat ayat…</p>";
+try{
+await siap();
+const [s1,a1]=J[n-1],[s2,a2]=J[n]||[115,1];
+let html="";
+for(let su=s1;su<=Math.min(114,a2==1?s2-1:s2);su++){
+C[su]=C[su]||(await ambil(`translation/sura/${kunci}/${su}`)).result;
+const v=C[su].filter(x=>(su>s1||+x.aya>=a1)&&(su<s2||+x.aya<a2));
+html+=`<details ${su==s1?"open":""}><summary>${su}. ${aman(nama[su]||"Surah "+su)} (ayat ${v[0].aya}–${v[v.length-1].aya})</summary>`+v.map(x=>`<div class="box"><small>${su}:${x.aya}</small><p class="ar q" lang="ar">${aman(x.arabic_text)}</p><p>${aman(x.translation)}</p>${x.footnotes?`<details><summary>Catatan</summary><p>${aman(x.footnotes)}</p></details>`:""}</div>`).join("")+"</details>"}
+if(tab=="Qur’an"&&n==juz)isi.innerHTML=kepala+html+`<p><small>Sumber: QuranEnc.com. ${aman(versi)}.</small></p>`;
+}catch(e){if(tab=="Qur’an"&&n==juz)isi.innerHTML=kepala+'<p>Ayat gagal dimuat. Periksa internet, lalu coba lagi.</p><button class="go" data-t="Qur’an">Coba lagi</button>'}}
+document.addEventListener("change",e=>{if(e.target.id=="juz"){juz=+e.target.value;quran()}});
+const HB={bukhari:"Sahih Bukhari",muslim:"Sahih Muslim",abudawud:"Sunan Abu Dawud",tirmidhi:"Jami’ Tirmidzi",nasai:"Sunan Nasa’i",ibnmajah:"Sunan Ibnu Majah"};
+let kitab="bukhari",no=1;
+async function hadis(){
+const k=kitab,n=no,kini=()=>tab=="Hadis"&&k==kitab&&n==no;
+const kepala=`<h2>Hadis dari 6 kitab</h2><select id="kitab" aria-label="Kitab">${Object.entries(HB).map(([a,b])=>`<option value="${a}" ${a==k?"selected":""}>${b}</option>`).join("")}</select><input id="no" type="number" min="1" value="${n}" aria-label="Nomor hadis"><p><button data-h="-1">Sebelumnya</button> <button data-h="1">Berikutnya</button></p>`;
+isi.innerHTML=kepala+"<p>Memuat…</p>";
+const get=async l=>{const r=await fetch(`https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/${l}-${k}/${n}.json`);if(!r.ok)throw Error();return (await r.json()).hadiths[0]};
+try{
+const [a,i]=await Promise.all([get("ara"),get("ind")]);
+const g=(i.grades||[]).map(x=>x.name+": "+x.grade).join("; ");
+if(kini())isi.innerHTML=kepala+`<div class="box"><b>${HB[k]} no. ${n}</b><p class="ar" lang="ar">${aman(a.text)}</p><p>${aman(i.text)||"Terjemahan belum tersedia."}</p>${g?`<small>Derajat: ${aman(g)}</small>`:""}</div><p><small>Sumber data: fawazahmed0/hadith-api. Penomoran bisa berbeda dengan cetakan lain.</small></p>`;
+}catch(e){if(kini())isi.innerHTML=kepala+"<p>Hadis ini tidak bisa dimuat. Coba nomor lain atau periksa internet.</p>"}}
+document.addEventListener("change",e=>{if(e.target.id=="kitab"){kitab=e.target.value;no=1;hadis()}if(e.target.id=="no"){no=Math.max(1,parseInt(e.target.value)||1);hadis()}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-h]");if(b){no=Math.max(1,no+Number(b.dataset.h));hadis()}});
 function tampil(){
-nav.innerHTML=["Beranda","Hafalan","Belajar","Kuis"].map(k=>`<button aria-current="${k==tab}" data-t="${k}">${k}</button>`).join("");
+nav.innerHTML=["Beranda","Qur’an","Hafalan","Hadis","Belajar","Kuis"].map(k=>`<button aria-current="${k==tab}" data-t="${k}">${k}</button>`).join("");
 const sudah=S.t==hari(),a=A[sudah?S.n-1:S.n];
 if(tab=="Beranda")isi.innerHTML=`<h2>Assalamu’alaikum 👋</h2><p>${sudah?"MasyaAllah, target hari ini sudah tercapai.":"Satu ayat hari ini, yuk. Tidak perlu terburu-buru."}</p><div class="box"><b>Perjalanan hafalanmu</b>${grid()}<p>${S.n} dari ${A.length} ayat. Runtun ${runtun()} hari.</p><button class="go" data-t="Hafalan">${sudah?"Ulangi hafalan":"Mulai ayat hari ini"}</button></div><div class="box"><b>Hadis pilihan</b><p>Sebaik-baik kalian adalah yang mempelajari Al-Qur’an dan mengajarkannya. (HR. Bukhari no. 5027)</p></div>`;
+else if(tab=="Qur’an")quran();
+else if(tab=="Hadis")hadis();
 else if(tab=="Belajar")isi.innerHTML=Object.keys(M).map(k=>`<div class="box"><h2>${k}</h2>`+M[k].map(([j,t])=>`<details><summary>${j}</summary><p>${t}</p></details>`).join("")+"</div>").join("");
 else if(tab=="Kuis"){const x=K[q];isi.innerHTML=x?`<div class="box"><small>Soal ${q+1} dari ${K.length}</small><h2>${x[0]}</h2>${x[1].map((o,i)=>`<button class="pil" data-j="${i}" ${pilih!==null?"disabled":""}>${o}${pilih!==null&&i==x[2]?" ✓":pilih===i?" ✗":""}</button>`).join("")}${pilih!==null?`<p>${pilih==x[2]?"Benar, hebat!":"Belum tepat. Jawabannya: "+x[1][x[2]]+"."}</p><button class="go" id="next">Lanjut</button>`:""}</div>`:`<div class="box"><h2>Skor kamu: ${skor} dari ${K.length}</h2><button class="go" id="ulang">Main lagi</button></div>`}
 else isi.innerHTML=`<h2>Satu hari satu ayat</h2>${grid()}`+(a?`<div class="box"><b>${a[0]}</b>${ayat(a)}<button class="go" id="ok" ${sudah?"disabled":""}>${sudah?"Selesai, lanjut besok":"Saya sudah hafal"}</button></div>`:"<p>Alhamdulillah, semua ayat sudah selesai. Terus ulangi hafalanmu.</p>")+(S.n?"<h2>Muraja’ah</h2>"+A.slice(0,S.n).reverse().map(x=>`<details><summary>${x[0]}</summary>${ayat(x)}</details>`).join(""):"");
