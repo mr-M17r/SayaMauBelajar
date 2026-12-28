@@ -216,13 +216,25 @@ if(b.dataset.m){S.baca={a:b.dataset.m,juz};try{localStorage.setItem("smb",JSON.s
 if(b.dataset.lanjut){juz=S.baca.juz;lompat=S.baca.a;tab="Qur’an";tampil()}});
 const AI_URL="https://tanya.alfianakbar1741.workers.dev";
 function cari(t){const k=t.toLowerCase().split(/[^a-z0-9’]+/).filter(w=>w.length>3&&!["bagaimana","apakah","yang","dengan","untuk","dalam","cara","saja","kapan"].includes(w));
-return Object.entries(M).flatMap(([m,v])=>v.map(([j,x])=>{const isi=(m+" "+j+". "+x.replace(/<[^>]+>/g," "));const h=(m+" "+j).toLowerCase(),b=isi.toLowerCase();return [k.reduce((n,w)=>n+(h.includes(w)?3:0)+(b.includes(w)?1:0),0),isi]})).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1].slice(0,1200)).join("\n\n")}
-document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b||b.id!="kirim")return;
+return Object.entries(M).flatMap(([m,v])=>v.map(([j,x])=>{const isi=(m+" "+j+". "+x.replace(/<[^>]+>/g," "));const h=(m+" "+j).toLowerCase(),b=isi.toLowerCase();return [k.reduce((n,w)=>n+(h.includes(w)?3:0)+(b.includes(w)?1:0),0),isi]})).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1].slice(0,1200))}
+let chat=[];try{const c=JSON.parse(localStorage.getItem("smb-chat"));if(Array.isArray(c))chat=c}catch(e){}
+const simpanChat=()=>{chat=chat.slice(-20);try{localStorage.setItem("smb-chat",JSON.stringify(chat))}catch(e){}};
+const riwayat=()=>chat.length?`<h2>Riwayat</h2>`+chat.slice().reverse().map(c=>`<div class="box"><b>${aman(c.t)}</b><p style="white-space:pre-wrap">${aman(c.j)}</p><small>${c.s.length?"Materi situs yang dirujuk: "+aman(c.s.join(", ")):"Tidak ada materi situs yang cocok. Jawaban dari pengetahuan umum AI."}</small></div>`).join("")+`<button id="hapus">Hapus riwayat</button>`:"";
+const gambarChat=()=>{const r=document.getElementById("riwayat");if(r)r.innerHTML=riwayat()};
+document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
+if(b.id=="hapus"){chat=[];simpanChat();gambarChat();return}
+if(b.id!="kirim")return;
 const j=document.getElementById("jawab"),t=document.getElementById("tanya").value.trim();
-if(!AI_URL){j.textContent="Asisten belum diaktifkan.";return}
-if(!t)return;b.disabled=true;j.textContent="Sedang menjawab…";
-try{const r=await fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tanya:t,materi:cari(t)})});j.textContent=(await r.json()).jawab}catch(x){j.textContent="Gagal terhubung. Coba lagi."}
-b.disabled=false});
+if(!t){j.textContent="Tulis pertanyaan dulu.";return}
+const m=cari(t),sumber=m.map(x=>x.split(". ")[0]);
+b.disabled=true;j.textContent="Sedang menjawab…";
+let jawab="",ok=false;
+try{const r=await fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tanya:t,materi:m.join("\n\n")})});
+const teks=await r.text();let d={};try{d=JSON.parse(teks)}catch(x){}
+if(r.ok&&d.jawab){jawab=d.jawab;ok=true}else jawab=r.status==403?"Permintaan ditolak. Buka situs dari alamat sayamaubelajar.web.id.":"Belum ada jawaban (kode "+r.status+"). Kode Worker mungkin belum diperbarui."}
+catch(x){jawab="Gagal terhubung ke asisten. Periksa internet dan kode Worker."}
+chat.push({t,j:jawab,s:ok?sumber:[]});simpanChat();
+j.textContent=ok?"":jawab;b.disabled=false;gambarChat()});
 function tampil(){
 nav.innerHTML=["Beranda","Qur’an","Hadis","Belajar"].map(k=>`<button aria-current="${k==tab}" data-t="${k}"><span aria-hidden="true">${{Beranda:"🏠","Qur’an":"📖",Hadis:"📜",Belajar:"🎓"}[k]}</span>${k}</button>`).join("");
 const sudah=S.t==hari();
@@ -231,7 +243,7 @@ else if(tab=="Qur’an")quran();
 else if(tab=="Hadis")hadis();
 else if(tab=="Tema")temaAyat();
 else if(BACA[tab])baca();
-else if(tab=="Tanya")isi.innerHTML=`<h2>Tanya Seputar Islam</h2><div class="box"><p><b>Jawaban dibuat oleh AI dan bisa salah.</b> Bukan fatwa. Cocokkan dalil dengan sumbernya dan tanyakan kepada ustaz. Jangan tulis data pribadi.</p><textarea id="tanya" rows="4" maxlength="500" aria-label="Pertanyaan" style="width:100%;font:inherit;padding:10px;border-radius:8px"></textarea><button class="go pil" id="kirim">Kirim pertanyaan</button><p id="jawab" aria-live="polite" style="white-space:pre-wrap"></p></div>`;
+else if(tab=="Tanya")isi.innerHTML=`<h2>Tanya Seputar Islam</h2><div class="box"><p><b>Jawaban dibuat oleh AI dan bisa salah.</b> Bukan fatwa. Cocokkan dalil dengan sumbernya dan tanyakan kepada ustaz. Jangan tulis data pribadi.</p><textarea id="tanya" rows="4" maxlength="500" aria-label="Pertanyaan" style="width:100%;font:inherit;padding:10px;border-radius:8px"></textarea><button class="go pil" id="kirim">Kirim pertanyaan</button><p id="jawab" aria-live="polite"></p></div><div id="riwayat">${riwayat()}</div>`;
 else if(tab=="Donasi")isi.innerHTML=`<h2>Dukung Saya Mau Belajar</h2><div class="box"><p>Donasi Anda digunakan untuk pengembangan aplikasi agar manfaatnya menjangkau lebih banyak orang. Setiap rupiah sangat berarti, dan insya Allah menjadi bagian dari amal jariyah.</p><p>Pindai QRIS berikut, lalu pastikan nama penerima benar sebelum membayar.</p><img src="qris.png" alt="Kode QRIS donasi" style="display:block;max-width:100%;width:320px;margin:auto" onerror="this.outerHTML='<p><b>QRIS belum tersedia.</b></p>'"><p><small>Donasi bersifat sukarela. Semua materi tetap bisa dipakai tanpa berdonasi.</small></p></div>`;
 else if(tab=="Doa")isi.innerHTML=`<h2>Do’a-Do’a</h2>`+M["Doa, Zikir, Selawat"].map(([j,t])=>`<details class="box"><summary>${j}</summary><p>${t}</p></details>`).join("");
 else if(tab=="Belajar")isi.innerHTML=Object.keys(M).map(k=>`<details class="box"><summary>${k}</summary>`+M[k].map(([j,t])=>`<details><summary>${j}</summary><p>${t}</p></details>`).join("")+"</details>").join("");
@@ -258,6 +270,7 @@ document.addEventListener("change",e=>{if(e.target.id=="surah"){S.su=+e.target.v
 function simpan(){try{localStorage.setItem("smb",JSON.stringify(S))}catch(e){}}
 document.addEventListener("click",e=>{
 const b=e.target.closest("button");if(!b)return;
+if(b.dataset.c||b.dataset.m||b.dataset.h||b.dataset.lanjut||["semua","kirim","hapus"].includes(b.id))return;
 if(b.dataset.t){tab=b.dataset.t;scrollTo(0,0)}
 if(b.dataset.j){pilih=+b.dataset.j;if(pilih==K[q][2])skor++}
 if(b.dataset.l){level=+b.dataset.l;K=soal(level);q=skor=0;pilih=null}
