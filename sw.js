@@ -1,6 +1,6 @@
 const DATA = "smb-data-v1", SITUS = "smb-situs-v1";
 const LUAR = /quranenc\.com\/api\/v1\/|cdn\.jsdelivr\.net\/gh\/fawazahmed0|fonts\.gstatic\.com|hisnmuslim\.com\/api/;
-self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("install", e => e.waitUntil(caches.open(SITUS).then(c => c.addAll(["./", "index.html", "manifest.json", "logo.svg", "logo.png", "logo-192.png"])).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => {
   const r = e.request;

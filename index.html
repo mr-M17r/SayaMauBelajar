@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SAYA MAU BELAJAR: Belajar Islam, Al-Qur’an, Hadis, Doa dan Zikir</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b4f4c">
 <link rel="canonical" href="https://sayamaubelajar.web.id/">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="logo.png">
@@ -142,7 +144,7 @@ try{nama=await ambil("translations/sowar_names?iso_code=id")}catch(e){}
 versi=t.title+", versi "+t.version;kunci=t.key}
 async function quran(){
 const n=juz;
-const kepala=`<h2>Al-Qur’an 30 juz</h2><select id="juz" aria-label="Pilih juz">${J.map((_,i)=>`<option value="${i+1}" ${i+1==n?"selected":""}>Juz ${i+1}</option>`).join("")}</select>`;
+const kepala=alatQuran()+`<h2>Al-Qur’an 30 juz</h2><select id="juz" aria-label="Pilih juz">${J.map((_,i)=>`<option value="${i+1}" ${i+1==n?"selected":""}>Juz ${i+1}</option>`).join("")}</select>`;
 isi.innerHTML=kepala+"<p>Memuat ayat…</p>";
 try{
 await siap();
@@ -249,11 +251,31 @@ document.getElementById("kosong").hidden=ada>0});
 document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
 if(b.dataset.th){const v=b.dataset.th,L=S.th||[],ada=L.includes(v);S.th=ada?L.filter(x=>x!=v):[v,...L].slice(0,50);simpan();await hadis()}
 if(b.dataset.tanda){const [k,n]=b.dataset.tanda.split(":");kitab=k;no=+n;await hadis();globalThis.scrollTo(0,0)}});
+const pemutar=new Audio();let ps=1,pa=0,unduh="",pasang=null;
+const tulis=(id,t)=>{const el=document.getElementById(id);if(el)el.textContent=t};
+const statusPutar=()=>pa?`Memutar ${NS[ps-1]} ayat ${pa} dari ${NA[ps-1]}`:"";
+const alatQuran=()=>`<div class="box"><b>Putar satu surah penuh</b><select id="psurah" aria-label="Surah yang diputar">${NS.map((n,i)=>`<option value="${i+1}" ${i+1==ps?"selected":""}>${i+1}. ${n}</option>`).join("")}</select><button class="go" id="putar">▶ Putar / jeda</button> <button id="stop">■ Berhenti</button><p id="pstat" aria-live="polite">${statusPutar()}</p><button id="unduh">⬇ Unduh Al-Qur’an untuk offline</button><p id="ustat">${unduh||"Teks dan terjemahan saja, tanpa audio."}</p></div>`;
+const mainkan=()=>{const p=n=>String(n).padStart(3,"0");pemutar.src=`https://everyayah.com/data/Alafasy_128kbps/${p(ps)}${p(pa)}.mp3`;pemutar.play().catch(()=>tulis("pstat","Audio gagal diputar. Periksa internet."));tulis("pstat",statusPutar())};
+const berhenti=()=>{pemutar.pause();pa=0;tulis("pstat","")};
+pemutar.onended=()=>{if(pa&&pa<NA[ps-1]){pa++;mainkan()}else{pa=0;tulis("pstat","Surah selesai diputar.")}};
+document.addEventListener("play",()=>pemutar.pause(),true);
+document.addEventListener("change",e=>{if(e.target.id=="psurah"){berhenti();ps=+e.target.value}});
+async function unduhQuran(){const lapor=t=>{unduh=t;tulis("ustat",t)};
+if(!globalThis.caches){lapor("Peramban ini tidak mendukung penyimpanan offline.");return}
+try{await siap();const c=await caches.open("smb-data-v1");await c.add(API+"translations/list/id?localization=id");
+for(let u=1;u<=114;u++){const url=API+`translation/sura/${kunci}/${u}`;if(!await c.match(url))await c.add(url);lapor(`Tersimpan ${u} dari 114 surah…`)}
+lapor("Selesai. Al-Qur’an bisa dibaca tanpa internet.")}catch(e){lapor("Unduhan terhenti. Ketuk lagi untuk melanjutkan.")}}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+if(b.id=="putar"){if(!pa){pa=1;mainkan()}else if(pemutar.paused)pemutar.play();else pemutar.pause()}
+if(b.id=="stop")berhenti();
+if(b.id=="unduh")unduhQuran();
+if(b.id=="pasang"){if(pasang){pasang.prompt();pasang=null}else tulis("cara","Ketuk menu titik tiga di Chrome, lalu pilih “Tambahkan ke layar utama” atau “Instal aplikasi”.")}});
+globalThis.addEventListener?.("beforeinstallprompt",e=>{e.preventDefault();pasang=e});
 function tampil(){
 const peta=document.getElementById?.("peta");if(peta)peta.hidden=tab!="Beranda";
 nav.innerHTML=["Beranda","Qur’an","Hadis","Belajar"].map(k=>`<button aria-current="${k==tab}" data-t="${k}"><span aria-hidden="true">${{Beranda:"🏠","Qur’an":"📖",Hadis:"📜",Belajar:"🎓"}[k]}</span>${k}</button>`).join("");
 const sudah=S.t==hari();
-if(tab=="Beranda")isi.innerHTML=`${tandaKartu()}<details class="box"><summary>DO’A ILMU YANG BERMANFAAT</summary><p class="ar q" lang="ar">اَللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْماً نَافِعاً، وَرِزْقاً طَيِّباً، وَعَمَلاً مُتَقَبَّلاً</p><p><i>Allahumma inniy as-aluka ‘ilman naafi’an, wa rizqon thoyyiban, wa ‘amalan mutaqobbalan</i></p><p>“Ya Allah, sesungguhnya aku memohon kepada-Mu ilmu yang bermanfaat, rezeki yang baik dan amal yang diterima.”</p><small>Dibaca setelah salam salat Subuh (HR. Ibnu Majah no. 925).</small></details><div class="box"><b>${sudah?"Target hari ini tercapai":"Ayat hari ini menunggumu"}</b><p>${S.n} dari ${TOTAL} ayat dihafal, runtun ${runtun()} hari.</p><button class="go pil" data-t="Hafalan">${sudah?"Ulangi hafalan":"Mulai menghafal"}</button></div><div class="menu"><button data-t="Qur’an"><span aria-hidden="true">📖</span>Baca Al-Qur’an</button><button data-t="Hadis"><span aria-hidden="true">📜</span>Cari hadis</button><button data-t="Doa"><span aria-hidden="true">🤲</span>Do’a-Do’a</button><button data-t="Zikir"><span aria-hidden="true">📿</span>Zikir</button><button data-t="Selawat"><span aria-hidden="true">🕌</span>Selawat</button><button data-t="Hafalan"><span aria-hidden="true">🧠</span>Hafalan</button><button data-t="Tema"><span aria-hidden="true">🔎</span>Ayat per tema</button><button data-t="Kuis"><span aria-hidden="true">🏆</span>Kuis 1.000 level</button><button data-t="Tanya" style="grid-column:1/-1"><span aria-hidden="true">💬</span>Tanya Seputar Islam</button></div><details class="box"><summary>Tentang Saya Mau Belajar</summary><p>Platform ini awalnya dibuat untuk diri sendiri.</p><p>Saya ingin belajar, tapi sering berhenti di tengah jalan.</p><p>Dari sana lahirlah <b>Saya Mau Belajar</b>. Bukan platform untuk yang sudah pintar, tapi untuk yang baru mau mulai, yang pernah berhenti, dan yang ingin mulai lagi.</p><p>Karena belajar bukan lomba siapa paling cepat, tapi siapa yang terus mau belajar.</p><p>Belajar adalah proses atau upaya sadar seseorang untuk memperoleh perubahan tingkah laku, pengetahuan, keterampilan, atau sikap yang relatif menetap sebagai hasil dari pengalaman, latihan, dan interaksi dengan lingkungan. Dalam KBBI, maknanya juga dipahami sebagai usaha memperoleh kepandaian atau ilmu.</p></details>`;
+if(tab=="Beranda")isi.innerHTML=`${tandaKartu()}<details class="box"><summary>DO’A ILMU YANG BERMANFAAT</summary><p class="ar q" lang="ar">اَللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْماً نَافِعاً، وَرِزْقاً طَيِّباً، وَعَمَلاً مُتَقَبَّلاً</p><p><i>Allahumma inniy as-aluka ‘ilman naafi’an, wa rizqon thoyyiban, wa ‘amalan mutaqobbalan</i></p><p>“Ya Allah, sesungguhnya aku memohon kepada-Mu ilmu yang bermanfaat, rezeki yang baik dan amal yang diterima.”</p><small>Dibaca setelah salam salat Subuh (HR. Ibnu Majah no. 925).</small></details><div class="box"><b>${sudah?"Target hari ini tercapai":"Ayat hari ini menunggumu"}</b><p>${S.n} dari ${TOTAL} ayat dihafal, runtun ${runtun()} hari.</p><button class="go pil" data-t="Hafalan">${sudah?"Ulangi hafalan":"Mulai menghafal"}</button></div><div class="menu"><button data-t="Qur’an"><span aria-hidden="true">📖</span>Baca Al-Qur’an</button><button data-t="Hadis"><span aria-hidden="true">📜</span>Cari hadis</button><button data-t="Doa"><span aria-hidden="true">🤲</span>Do’a-Do’a</button><button data-t="Zikir"><span aria-hidden="true">📿</span>Zikir</button><button data-t="Selawat"><span aria-hidden="true">🕌</span>Selawat</button><button data-t="Hafalan"><span aria-hidden="true">🧠</span>Hafalan</button><button data-t="Tema"><span aria-hidden="true">🔎</span>Ayat per tema</button><button data-t="Kuis"><span aria-hidden="true">🏆</span>Kuis 1.000 level</button><button data-t="Tanya" style="grid-column:1/-1"><span aria-hidden="true">💬</span>Tanya Seputar Islam</button></div><div class="box"><button class="go pil" id="pasang">📲 Pasang aplikasi di HP</button><p id="cara"></p></div><details class="box"><summary>Tentang Saya Mau Belajar</summary><p>Platform ini awalnya dibuat untuk diri sendiri.</p><p>Saya ingin belajar, tapi sering berhenti di tengah jalan.</p><p>Dari sana lahirlah <b>Saya Mau Belajar</b>. Bukan platform untuk yang sudah pintar, tapi untuk yang baru mau mulai, yang pernah berhenti, dan yang ingin mulai lagi.</p><p>Karena belajar bukan lomba siapa paling cepat, tapi siapa yang terus mau belajar.</p><p>Belajar adalah proses atau upaya sadar seseorang untuk memperoleh perubahan tingkah laku, pengetahuan, keterampilan, atau sikap yang relatif menetap sebagai hasil dari pengalaman, latihan, dan interaksi dengan lingkungan. Dalam KBBI, maknanya juga dipahami sebagai usaha memperoleh kepandaian atau ilmu.</p></details>`;
 else if(tab=="Qur’an")quran();
 else if(tab=="Hadis")hadis();
 else if(tab=="Tema")temaAyat();
@@ -285,7 +307,7 @@ document.addEventListener("change",e=>{if(e.target.id=="surah"){S.su=+e.target.v
 function simpan(){try{localStorage.setItem("smb",JSON.stringify(S))}catch(e){}}
 document.addEventListener("click",e=>{
 const b=e.target.closest("button");if(!b)return;
-if(b.dataset.th||b.dataset.tanda||b.dataset.doaq||b.dataset.buka||b.dataset.c||b.dataset.m||b.dataset.h||b.dataset.lanjut||["semua","kirim","hapus"].includes(b.id))return;
+if(b.dataset.th||b.dataset.tanda||b.dataset.doaq||b.dataset.buka||b.dataset.c||b.dataset.m||b.dataset.h||b.dataset.lanjut||["semua","kirim","hapus","putar","stop","unduh","pasang"].includes(b.id))return;
 if(b.dataset.t){tab=b.dataset.t;scrollTo(0,0)}
 if(b.dataset.j){pilih=+b.dataset.j;if(pilih==K[q][2])skor++}
 if(b.dataset.l){level=+b.dataset.l;K=soal(level);q=skor=0;pilih=null}
